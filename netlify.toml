@@ -12,3 +12,58 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old addresses from the previous WordPress site and the older React site.
+# 301 = permanent, so Google passes existing rankings to the new page.
+[[redirects]]
+  from = "/services/openers/*"
+  to = "/services/motors/"
+  status = 301
+[[redirects]]
+  from = "/services/garage-door-opener-repair-installation/*"
+  to = "/services/motors/"
+  status = 301
+[[redirects]]
+  from = "/service-area/lake-los-lngeles/*"
+  to = "/service-areas/lake-los-angeles/"
+  status = 301
+[[redirects]]
+  from = "/service-area/*"
+  to = "/service-areas/:splat"
+  status = 301
+[[redirects]]
+  from = "/thank-you/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/thank-you-for-requesting-estimate/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/404-page/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/about"
+  to = "/about-us/"
+  status = 301
+[[redirects]]
+  from = "/faq"
+  to = "/faqs/"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/contact-us/"
+  status = 301
+[[redirects]]
+  from = "/getquote"
+  to = "/free-estimate/"
+  status = 301
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+[[redirects]]
+  from = "/page-sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301

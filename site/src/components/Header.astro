@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Stars from './Stars.astro';
+import { business, tel } from '../data/business';
+import { services } from '../data/services';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/services/', label: 'Services', sub: [...services.map((s) => ({ href: `/services/${s.slug}/`, label: s.nav })), { href: '/services/tips/', label: 'Maintenance Tips' }] },
+  { href: '/service-areas/', label: 'Service Areas' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/about-us/', label: 'About' },
+  { href: '/faqs/', label: 'FAQ' },
+  { href: '/contact-us/', label: 'Contact' },
+];
+const current = (href: string) => (path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined);
+---
+<div class="topbar">
+  <div class="wrap">
+    <span><Stars size={14} /> {business.google.rating} on Google · {business.google.reviewCount} reviews</span>
+    <span><Icon name="clock" size={15} /> Open 24 hrs Sun–Thu · Fri until 2 PM</span>
+  </div>
+</div>
+<header class="hdr">
+  <div class="wrap">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={current(l.href)}>{l.label}</a>
+            {l.sub && (
+              <ul class="sub">
+                {l.sub.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--red btn--sm hdr-cta" href={tel}><Icon name="phone" size={18} /> {business.phoneDisplay}</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Mobile">
+        <a href="/">Home</a>
+        {links.map((l) => (
+          <>
+            <a href={l.href}>{l.label}</a>
+            {l.sub && l.sub.map((s) => <a class="sub-link" href={s.href}>{s.label}</a>)}
+          </>
+        ))}
+        <a href="/free-estimate/">Free Estimate</a>
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { business, tel, sms } from '../data/business';
+const { title = 'Garage door trouble? We can usually be there today.', text = 'No service call fee. Free estimates. Honest, upfront pricing before any work starts.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--white" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn--ghost touch-only" href={sms}><Icon name="chat" size={18} /> Text a photo</a>
+          <a class="btn btn--ghost" href="/contact-us/"><Icon name="arrow" size={18} /> Get a Quote</a>
+    </div>
+  </div>
+</section>

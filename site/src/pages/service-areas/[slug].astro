@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import AreaChips from '../../components/AreaChips.astro';
+import { areas, type Area } from '../../data/areas';
+import { business, tel } from '../../data/business';
+import { serviceSchema } from '../../lib/schema';
+import { reviews } from '../../lib/reviews';
+
+export function getStaticPaths() {
+  return areas.map((a, i) => ({ params: { slug: a.slug }, props: { a, i } }));
+}
+const { a, i } = Astro.props as { a: Area; i: number };
+const path = `/service-areas/${a.slug}/`;
+const title = `Garage Door Repair in ${a.name}, CA`;
+const description = `Garage door repair in ${a.name}, ${a.county === 'Kern County' ? 'Kern County' : 'CA'}: broken springs, openers, off-track doors and new doors. No service call fee, same-day service. Call (661) 202-8255.`;
+// Rotate through longer reviews so each area page shows different ones.
+const long = reviews.filter((r) => r.text.length > 140);
+const picks = [long[(i * 2) % long.length], long[(i * 2 + 1) % long.length]];
+const faqs = [
+  { q: `Do you charge extra to come out to ${a.name}?`, a: `No. There is no service call fee anywhere in our service area, ${a.name} included. You get a price before any work starts.` },
+  { q: `How quickly can you get to ${a.name}?`, a: `${a.where} Same-day service is usually possible, subject to availability. Call or text and we’ll give you an honest arrival time.` },
+  { q: `What garage door problems do you fix in ${a.name}?`, a: 'Broken springs, openers that won’t run, doors off their tracks, frayed cables, worn rollers, faulty sensors and damaged panels, plus new door and opener installation.' },
+];
+---
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema(`Garage door repair in ${a.name}`, description, path, a.name))} />
+  <PageHero
+    title={title}
+    lede={a.where}
+    eyebrow={a.county}
+    crumbs={[{ name: 'Service Areas', path: '/service-areas/' }, { name: a.name, path }]}
+  />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Local garage door service in {a.name}</h2>
+        {a.local.map((p) => <p>{p}</p>)}
+        <p>{business.name} has been family-owned and operated since {business.founded}. You deal directly with {business.owner}, the owner, and you get a clear price before any work begins.</p>
+        {a.neighborhoods && (
+          <>
+            <h2>Neighborhoods we cover in {a.name}</h2>
+            <div class="chips">{a.neighborhoods.map((n) => <span>{n}</span>)}</div>
+          </>
+        )}
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <h2 style="font-size:1.25rem">{a.name} at a glance</h2>
+          <ul class="checks">
+            <li><Icon name="check" size={18} /> <span>No service call fee</span></li>
+            <li><Icon name="check" size={18} /> <span>Same-day service, subject to availability</span></li>
+            <li><Icon name="check" size={18} /> <span>Open 24 hours Sun–Thu, Fri until 2 PM</span></li>
+            {a.zips && <li><Icon name="pin" size={18} /> <span>ZIP codes: {a.zips.join(', ')}</span></li>}
+          </ul>
+          <a class="btn btn--red" style="width:100%;margin-top:1rem" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Most requested in {a.name}</p><h2>Garage door services in {a.name}</h2></div>
+      <ServiceCards slugs={a.focus} />
+      <p style="margin-top:1.25rem"><a class="more" href="/services/">All services <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Reviews</p><h2>What Antelope Valley customers say</h2></div>
+      <div class="grid g2">{picks.map((r) => <ReviewCard review={r} />)}</div>
+      <p style="margin-top:1.25rem"><a class="more" href="/reviews/">Read more reviews <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="section section--white section--tight">
+    <div class="wrap">
+      <div class="head"><h2>Questions about service in {a.name}</h2></div>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  <section class="section section--dark section--tight">
+    <div class="wrap">
+      <div class="head"><h2>Nearby areas we serve</h2></div>
+      <AreaChips only={a.nearby} />
+    </div>
+  </section>
+  <Cta title={`Need garage door repair in ${a.name}?`} />
+</Base>

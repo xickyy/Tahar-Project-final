@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { areas } from '../../data/areas';
+import { business, fullAddress } from '../../data/business';
+---
+<Base
+  title="Garage Door Repair Service Areas | Antelope Valley"
+  description="Tahar Garage Door Services is based in Palmdale and serves Lancaster, Quartz Hill, Littlerock, Acton, Rosamond and Mojave. No service call fee."
+>
+  <PageHero
+    title="Garage door repair across the Antelope Valley"
+    lede={`Based at ${fullAddress}, and on the road across the valley every day.`}
+    crumbs={[{ name: 'Service Areas', path: '/service-areas/' }]}
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3">
+        {areas.map((a) => (
+          <a class="card svc" href={`/service-areas/${a.slug}/`}>
+            <div>
+              <h2 style="font-size:1.25rem">{a.name}</h2>
+              <p>{a.where}</p>
+              <span class="more">Garage door repair in {a.name} <Icon name="arrow" size={16} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="fine" style="margin-top:1.5rem">Somewhere nearby that isn’t listed? Call or text {business.phoneDisplay} and we’ll tell you if we can get to you.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

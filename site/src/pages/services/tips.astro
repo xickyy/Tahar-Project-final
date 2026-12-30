@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { tips, tipsCallPro } from '../../data/services';
+import { business, tel } from '../../data/business';
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Garage door maintenance tips',
+  author: { '@type': 'Organization', name: business.name },
+  publisher: { '@id': `${business.url}/#business` },
+  mainEntityOfPage: `${business.url}/services/tips/`,
+};
+---
+<Base
+  title="Garage Door Maintenance Tips & Tricks"
+  description="Ten simple garage door maintenance checks you can do yourself, and the warning signs that mean it’s time to call a professional."
+  image="garage-door-track-and-roller.jpg"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(howTo)} />
+  <PageHero
+    title="Garage door tips & tricks"
+    lede="A few minutes of care twice a year prevents most breakdowns. Here’s what to check, and what to leave to a professional."
+    crumbs={[{ name: 'Services', path: '/services/' }, { name: 'Maintenance Tips', path: '/services/tips/' }]}
+  />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p>The high desert is hard on garage doors: dust and wind-blown sand wear rollers, summer heat bakes weather seals, and cold winter mornings are when tired springs finally snap. These checks keep things running smoothly.</p>
+        <ol class="points" style="list-style:none;padding:0;counter-reset:tip">
+          {tips.map((t, i) => <li><article><h2 style="font-size:1.15rem;margin:0 0 0.2rem">{i + 1}. {t.title}</h2><p>{t.text}</p></article></li>)}
+        </ol>
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <h2 style="font-size:1.25rem">When to call a pro</h2>
+          <ul class="checks">{tipsCallPro.map((x) => <li><Icon name="check" size={18} /> <span>{x}</span></li>)}</ul>
+          <a class="btn btn--red" style="width:100%;margin-top:1rem" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.25rem">Related services</h2>
+          <ul class="checks">
+            <li><Icon name="arrow" size={18} /> <a href="/services/springs/">Spring repair &amp; replacement</a></li>
+            <li><Icon name="arrow" size={18} /> <a href="/services/tracks/">Track &amp; roller repair</a></li>
+            <li><Icon name="arrow" size={18} /> <a href="/services/sensors/">Safety sensors</a></li>
+            <li><Icon name="arrow" size={18} /> <a href="/services/motors/">Openers &amp; motors</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <Cta title="Would you rather we did it?" text="A professional tune-up covers balance, hardware, lubrication and safety checks." />
+</Base>

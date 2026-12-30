@@ -1,0 +1,12 @@
+---
+import { business } from '../data/business';
+---
+<div class="grid g2">
+  {business.discounts.map((d) => (
+    <div class="offer">
+      <b>10%</b>
+      <div><h3>{d.title}</h3><p>{d.detail}. Just mention it when you call.</p></div>
+    </div>
+  ))}
+</div>
+<p class="fine" style="margin-top:0.9rem">Discounts apply to work quoted on site and can’t be combined with prices quoted over the phone.</p>

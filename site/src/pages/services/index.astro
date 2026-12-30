@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import AreaChips from '../../components/AreaChips.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+---
+<Base
+  title="Garage Door Services in Palmdale & Lancaster"
+  description="Garage door spring repair, opener installation, off-track repair, new doors, commercial doors and gates across the Antelope Valley. (661) 202-8255."
+>
+  <PageHero
+    title="Garage door services"
+    lede="Repair, replacement and installation for residential and commercial doors across the Antelope Valley."
+    crumbs={[{ name: 'Services', path: '/services/' }]}
+  />
+  <section class="section">
+    <div class="wrap">
+      <ServiceCards heading="h2" />
+      <div class="card" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:0.25rem">Don’t see your problem listed?</h2>
+          <p>We also fix cables, remotes, keypads, weather seals, hinges and panels. And we share free <a href="/services/tips/">maintenance tips</a> to help you avoid a breakdown.</p>
+        </div>
+        <a class="more" href="/free-estimate/">Request a free estimate <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Where we work</p><h2>Service areas</h2></div>
+      <AreaChips />
+    </div>
+  </section>
+  <Cta />
+</Base>

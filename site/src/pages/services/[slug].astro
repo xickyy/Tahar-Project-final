@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import AreaChips from '../../components/AreaChips.astro';
+import { services, type Service } from '../../data/services';
+import { business, tel } from '../../data/business';
+import { serviceSchema } from '../../lib/schema';
+import { reviewsMentioning } from '../../lib/reviews';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const keywords: Record<string, string[]> = {
+  springs: ['spring'],
+  motors: ['opener', 'motor'],
+  tracks: ['track', 'cable', 'adjust'],
+  sensors: ['sensor', 'explain'],
+  doors: ['new door', 'new garage', 'replac', 'install'],
+};
+const related = reviewsMentioning(keywords[s.slug] ?? ['property manager', 'professional'], 2);
+const relatedServices = s.related.filter((r) => services.some((x) => x.slug === r));
+---
+<Base title={s.metaTitle} description={s.metaDescription} image={s.image}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema(s.title, s.metaDescription, path))} />
+  <PageHero title={s.title} lede={s.blurb} crumbs={[{ name: 'Services', path: '/services/' }, { name: s.nav, path }]} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        {s.intro.map((p) => <p>{p}</p>)}
+
+        <h2>What we do</h2>
+        <div class="points">
+          {s.points.map((p) => <article><h3>{p.title}</h3><p>{p.text}</p></article>)}
+        </div>
+
+        {s.repairOrReplace && (<><h2>Repair or replace?</h2><p>{s.repairOrReplace}</p></>)}
+
+        <h2>Not sure what’s wrong?</h2>
+        <p>Text a photo or short video to <a href={`sms:${business.phoneE164}`}>{business.phoneDisplay}</a>. We can often tell you what the problem is and what it will cost before we arrive. There is no service call fee and estimates are free.</p>
+
+        {s.image2 && <div class="rounded" style="margin-top:1.5rem"><Photo name={s.image2} alt={s.image2Alt!} widths={[420, 640, 900]} sizes="(min-width: 900px) 640px, 100vw" aspect="3/2" /></div>}
+      </div>
+
+      <aside class="aside">
+        <Photo name={s.image} alt={s.imageAlt} widths={[420, 640, 900]} sizes="(min-width: 900px) 420px, 100vw" aspect="4/3" eager />
+        <div class="card">
+          <h2 style="font-size:1.25rem">{s.symptomsTitle}</h2>
+          <ul class="checks">
+            {s.symptoms.map((x) => <li><Icon name="check" size={18} /> <span>{x}</span></li>)}
+          </ul>
+          <a class="btn btn--red" style="width:100%;margin-top:1rem" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--white section--tight">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">From our customers</p><h2>What people say about this service</h2></div>
+        <div class="grid g2">{related.map((r) => <ReviewCard review={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Questions</p><h2>{s.nav} FAQ</h2></div>
+      <Faq faqs={s.faqs} />
+    </div>
+  </section>
+
+  <section class="section section--dark section--tight">
+    <div class="wrap">
+      <div class="head"><h2>{s.nav} across the Antelope Valley</h2><p class="lede">We’re based in Palmdale and travel to you, with no charge for the visit.</p></div>
+      <AreaChips />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Related services</h2></div>
+      <ServiceCards slugs={relatedServices} />
+    </div>
+  </section>
+  <Cta />
+</Base>

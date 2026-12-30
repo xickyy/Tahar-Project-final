@@ -1,0 +1,20 @@
+---
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props { name: string; alt: string; widths?: number[]; sizes?: string; eager?: boolean; class?: string; aspect?: string }
+const { name, alt, widths = [400, 640, 960], sizes = '(min-width: 900px) 480px, 100vw', eager = false, class: cls, aspect } = Astro.props;
+const src = photo(name);
+const usable = widths.filter((w) => w <= src.width);
+---
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={usable.length ? usable : [src.width]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding={eager ? 'sync' : 'async'}
+  class={cls}
+  style={aspect ? `aspect-ratio:${aspect}` : undefined}
+/>

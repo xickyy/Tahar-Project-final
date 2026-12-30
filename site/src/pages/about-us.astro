@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Stars from '../components/Stars.astro';
+import AreaChips from '../components/AreaChips.astro';
+import Discounts from '../components/Discounts.astro';
+import Cta from '../components/Cta.astro';
+import { business, yearsInBusiness } from '../data/business';
+const values = [
+  { title: 'Craftsmanship', text: 'We install the right parts, balance every door and test thoroughly so it runs smoothly and safely.' },
+  { title: 'Reliability', text: 'Same-day availability when possible, on-time arrivals, and work that stands up to daily use.' },
+  { title: 'Transparency', text: 'Clear estimates before we start, options explained in plain language, and no surprise charges.' },
+  { title: 'Safety', text: 'We follow manufacturer specifications. Springs, cables and sensors are always set and tested correctly.' },
+];
+---
+<Base
+  title="About Us | Family-Owned Garage Door Company in Palmdale"
+  description={`Tahar Garage Door Services is a family-owned garage door company based in Palmdale, CA, serving the Antelope Valley since ${business.founded}. Meet the owner, ${business.owner}.`}
+  image="technician-installing-garage-door-opener.jpg"
+>
+  <PageHero
+    title="About Tahar Garage Door Services"
+    lede={`Family-owned and operated, serving the Antelope Valley since ${business.founded}.`}
+    crumbs={[{ name: 'About', path: '/about-us/' }]}
+  />
+  <section class="section">
+    <div class="wrap split split--even">
+      <div class="prose">
+        <p class="eyebrow">Our story</p>
+        <h2>A local company where the owner picks up the phone</h2>
+        <p>{business.name} is owned and run by {business.owner}. When you call, you speak to the person who will be working on your door, and that is how it has been for {yearsInBusiness} years.</p>
+        <p>We’re a local, family-owned team focused on dependable repairs and quality installations. From a quick sensor alignment to a full door replacement, we use high-quality parts, balance and test every door, and back our work with a warranty.</p>
+        <p>You’ll get a clear estimate up front and options that match your budget. We aim to be fast, friendly and professional, and to leave your garage cleaner and quieter than we found it.</p>
+        <div class="rating-row" style="margin-top:1.5rem">
+          <span class="rating-big">{business.google.rating}</span>
+          <span><Stars size={22} /><br /><a href="/reviews/">{business.google.reviewCount} Google reviews</a></span>
+        </div>
+      </div>
+      <div class="rounded">
+        <Photo name="technician-installing-garage-door-opener.jpg" alt="Tahar Garage Door Services technician installing a garage door opener" widths={[420, 640, 900]} sizes="(min-width: 900px) 540px, 100vw" aspect="4/3" eager />
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">How we work</p><h2>What you can expect from us</h2></div>
+      <div class="grid g4">
+        {values.map((v) => (
+          <div class="feat"><span class="feat-ico"><Icon name="check" size={24} /></span><div><h3>{v.title}</h3><p>{v.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Giving back</p><h2>Discounts for seniors and first responders</h2></div>
+      <Discounts />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Proudly serving</p><h2>The Antelope Valley and beyond</h2></div>
+      <AreaChips />
+    </div>
+  </section>
+  <Cta />
+</Base>

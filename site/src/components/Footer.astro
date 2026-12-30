@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { business, tel, sms, fullAddress } from '../data/business';
+import { services } from '../data/services';
+import { areas } from '../data/areas';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <Logo />
+        <p>Family-owned garage door repair and installation, serving the Antelope Valley since {business.founded}.</p>
+        <address class="nap">
+          <a href={business.google.mapsUrl} rel="noopener"><Icon name="pin" size={18} /><span>{business.address.street}<br />{business.address.city}, {business.address.region} {business.address.postalCode}</span></a>
+          <a href={tel}><Icon name="phone" size={18} /><span>{business.phoneDisplay}</span></a>
+          <a href={sms}><Icon name="chat" size={18} /><span>Text us a photo</span></a>
+        </address>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.nav}</a></li>)}
+          <li><a href="/services/tips/">Maintenance Tips</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Service areas</h2>
+        <ul class="ftr-areas">
+          {areas.map((a) => <li><a href={`/service-areas/${a.slug}/`}>{a.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <table class="hours">
+          <tbody>{business.hours.map((h) => <tr><td>{h.days}</td><td>{h.label}</td></tr>)}</tbody>
+        </table>
+        <h2 style="margin-top:1.75rem">Company</h2>
+        <ul>
+          <li><a href="/about-us/">About us</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/faqs/">FAQ</a></li>
+          <li><a href="/free-estimate/">Free estimate</a></li>
+          <li><a href="/contact-us/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© {year} {business.name}. Licensed &amp; insured{business.licenseNumber && ` · CSLB #${business.licenseNumber}`}.</span>
+      <span>
+        <a href={business.google.mapsUrl} rel="noopener">Google</a> ·
+        <a href={business.social.facebook} rel="noopener">Facebook</a> ·
+        <a href={business.social.instagram} rel="noopener">Instagram</a> ·
+        <a href={business.social.yelp} rel="noopener">Yelp</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<div class="callbar">
+  <a class="btn btn--red" href={tel}><Icon name="phone" size={18} /> Call now</a>
+  <a class="btn btn--ghost" href={sms}><Icon name="chat" size={18} /> Text us</a>
+</div>

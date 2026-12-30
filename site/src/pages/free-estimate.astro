@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base
+  title="Free Garage Door Estimate | Palmdale & Lancaster"
+  description="Request a free garage door repair or installation estimate from Tahar Garage Door Services. No service call fee. Serving Palmdale, Lancaster and the Antelope Valley."
+>
+  <PageHero title="Request a free estimate" lede="No service call fee and no obligation. Tell us about your door and we’ll tell you what it needs." crumbs={[{ name: 'Free Estimate', path: '/free-estimate/' }]} />
+  <section class="section">
+    <div class="wrap split split--even" style="align-items:start">
+      <div>
+        <EstimateForm />
+      </div>
+      <div style="display:grid;gap:1.25rem">
+        <div class="card">
+          <h2 style="font-size:1.25rem">What happens next</h2>
+          <ul class="checks">
+            <li><Icon name="check" size={18} /> <span>We call you back with any questions and an idea of cost where we can.</span></li>
+            <li><Icon name="check" size={18} /> <span>We arrange a time, often the same day.</span></li>
+            <li><Icon name="check" size={18} /> <span>You get a firm price on site before any work starts.</span></li>
+          </ul>
+        </div>
+        <ContactDetails />
+      </div>
+    </div>
+  </section>
+</Base>

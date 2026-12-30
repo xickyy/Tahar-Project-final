@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+---
+<form class="form card" id="contact-form" name="contact" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" data-endpoint={business.formEndpoint} novalidate>
+  <input type="hidden" name="form-name" value="contact" />
+  <label>Your phone number
+    <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(661) 555-0123" required />
+  </label>
+  <label>Your name <span class="opt">optional</span>
+    <input name="name" autocomplete="name" />
+  </label>
+  <label>Photo of the problem <span class="opt">optional</span>
+    <input name="photo" type="file" accept="image/*" />
+  </label>
+  <label>What’s going on? <span class="opt">optional</span>
+    <textarea name="description" placeholder="e.g. Door won’t open, heard a loud bang"></textarea>
+  </label>
+  <!-- Hidden field: real people leave it empty, spam bots fill it in. -->
+  <input class="sr" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <p class="form-error" role="alert" hidden></p>
+  <button class="btn btn--red" type="submit"><Icon name="arrow" size={18} /> Send request</button>
+  <p class="fine">We’ll call you back on the number you give us. Need help right now? Call <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.</p>
+</form>
+<div class="card form-done" id="contact-done" role="status" tabindex="-1" hidden>
+  <span class="feat-ico"><Icon name="check" size={26} /></span>
+  <h2>Thank you</h2>
+  <p>Your request has been processed and we will contact you shortly.</p>
+  <p class="fine">If it’s urgent, call <a href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a>.</p>
+</div>
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var done = document.getElementById('contact-done');
+    var err = form.querySelector('.form-error');
+    var btn = form.querySelector('button');
+    function fail(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; }
+    // Phone photos are often 5-12 MB. Shrink to 1600px so they upload fast and fit the host's size limit.
+    function shrink(file) {
+      return new Promise(function (resolve) {
+        if (!file || !file.size || !/^image\//.test(file.type) || !window.createImageBitmap) return resolve(file);
+        createImageBitmap(file).then(function (bmp) {
+          var scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+          c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+          c.toBlob(function (blob) {
+            resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file);
+          }, 'image/jpeg', 0.82);
+        }).catch(function () { resolve(file); });
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var data = new FormData(form);
+      var digits = String(data.get('phone')).replace(/\D/g, '');
+      if (digits.length < 10) return fail('Please enter a phone number we can call you back on, including the area code.');
+      var endpoint = form.dataset.endpoint;
+      if (!endpoint) return fail('This form isn’t connected yet. Please call or text us instead.');
+      btn.disabled = true;
+      shrink(data.get('photo')).then(function (photo) {
+        if (photo && photo.size) data.set('photo', photo, photo.name); else data.delete('photo');
+        if (photo && photo.size > 7 * 1024 * 1024) return fail('That photo is too large to send. Please choose a smaller one.');
+        return fetch(endpoint, { method: 'POST', body: data }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.hidden = true; done.hidden = false; done.focus();
+        });
+      }).catch(function () { fail('Sorry, that didn’t send. Please try again, or call us.'); });
+    });
+  })();
+</script>

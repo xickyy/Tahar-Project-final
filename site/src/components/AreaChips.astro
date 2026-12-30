@@ -1,0 +1,8 @@
+---
+import { areas } from '../data/areas';
+const { only } = Astro.props;
+const list = only ? areas.filter((a) => only.includes(a.slug)) : areas;
+---
+<div class="chips">
+  {list.map((a) => <a href={`/service-areas/${a.slug}/`}>{a.name}</a>)}
+</div>

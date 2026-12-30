@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { business, tel, sms } from '../data/business';
+import { breadcrumbSchema } from '../lib/schema';
+interface Props { title: string; lede?: string; crumbs: { name: string; path: string }[]; eyebrow?: string }
+const { title, lede, crumbs, eyebrow } = Astro.props;
+const all = [{ name: 'Home', path: '/' }, ...crumbs];
+---
+<section class="hero page-hero">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs" style="list-style:none;padding:0;margin:0 0 1rem">
+        {all.map((c, i) => <li>{i < all.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <div class="btns" style="margin-top:1.5rem">
+      <a class="btn btn--red" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn--ghost touch-only" href={sms}><Icon name="chat" size={18} /> Text a photo</a>
+          <a class="btn btn--ghost" href="/contact-us/"><Icon name="arrow" size={18} /> Get a Quote</a>
+    </div>
+    <ul class="trust">
+      <li><Icon name="check" size={18} /> No service call fee</li>
+      <li><Icon name="check" size={18} /> Same-day service</li>
+      <li><Icon name="check" size={18} /> Licensed &amp; insured</li>
+      <li><Icon name="check" size={18} /> Family-owned since {business.founded}</li>
+    </ul>
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(all))} />

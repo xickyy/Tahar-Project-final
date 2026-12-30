@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { generalFaqs } from '../data/faqs';
+import { services } from '../data/services';
+import { faqSchema } from '../lib/schema';
+const groups = services.filter((s) => ['springs', 'motors', 'tracks', 'sensors', 'doors'].includes(s.slug));
+const all = [...generalFaqs, ...groups.flatMap((g) => g.faqs)];
+---
+<Base
+  title="Garage Door FAQ | Costs, Emergencies & Service Areas"
+  description="Answers to common garage door questions: service call fees, same-day and emergency repair, broken springs, openers, sensors and new doors in Palmdale and Lancaster."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(all))} />
+  <PageHero title="Frequently asked questions" lede="Quick answers to the questions we hear most. Still not sure? Call or text and ask." crumbs={[{ name: 'FAQ', path: '/faqs/' }]} />
+  <section class="section">
+    <div class="wrap" style="max-width:860px">
+      <h2>General</h2>
+      <Faq faqs={generalFaqs} schema={false} />
+      {groups.map((g) => (
+        <>
+          <h2 style="margin-top:2.5rem"><a href={`/services/${g.slug}/`} style="color:inherit;text-decoration:none">{g.nav}</a></h2>
+          <Faq faqs={g.faqs} schema={false} />
+        </>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

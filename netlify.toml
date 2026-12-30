@@ -1,0 +1,8 @@
+# Netlify build settings: the site lives in the site/ folder.
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

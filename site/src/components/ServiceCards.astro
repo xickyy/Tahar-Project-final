@@ -1,0 +1,20 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+interface Props { slugs?: string[]; heading?: 'h2' | 'h3' }
+const { slugs, heading: H = 'h3' } = Astro.props;
+const list = slugs ? slugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) : services;
+---
+<div class={`grid ${list.length > 4 ? "gsvc" : "g4"}`}>
+  {list.map((s) => (
+    <a class="card svc" href={`/services/${s!.slug}/`}>
+      <Photo name={s!.image} alt={s!.imageAlt} widths={[360, 560, 760]} sizes="(min-width: 1100px) 280px, (min-width: 600px) 50vw, 100vw" />
+      <div>
+        <H>{s!.nav}</H>
+        <p>{s!.blurb}</p>
+        <span class="more">Learn more <Icon name="arrow" size={16} /></span>
+      </div>
+    </a>
+  ))}
+</div>

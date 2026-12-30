@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Stars from '../components/Stars.astro';
+import Cta from '../components/Cta.astro';
+import { business } from '../data/business';
+import { reviews } from '../lib/reviews';
+---
+<Base
+  title="Reviews | 5-Star Garage Door Repair in Palmdale"
+  description={`Read Google reviews of Tahar Garage Door Services in Palmdale, CA. Rated ${business.google.rating} stars across ${business.google.reviewCount} reviews for fast, honest garage door repair.`}
+>
+  <PageHero
+    title="What our customers are saying"
+    lede="Real reviews from Google, written by customers across Palmdale, Lancaster and the Antelope Valley."
+    crumbs={[{ name: 'Reviews', path: '/reviews/' }]}
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:space-between;margin-bottom:2rem">
+        <div class="rating-row">
+          <span class="rating-big">{business.google.rating}</span>
+          <span><Stars size={24} /><br />{business.google.reviewCount} reviews on Google</span>
+        </div>
+        <div class="btns">
+          <a class="btn btn--line" href={business.google.reviewsUrl} rel="noopener">See all on Google</a>
+          <a class="btn btn--red" href={business.google.writeReviewUrl} rel="noopener">Write a review</a>
+        </div>
+      </div>
+      <div class="masonry">
+        {reviews.map((r) => <ReviewCard review={r} showReply />)}
+      </div>
+      <p class="fine">Reviews are reproduced from our Google Business Profile. Find us on <a href={business.social.yelp} rel="noopener">Yelp</a> and <a href={business.social.facebook} rel="noopener">Facebook</a> too.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

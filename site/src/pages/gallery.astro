@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Cta from '../components/Cta.astro';
+const groups = [
+  { title: 'New doors and replacements', items: [
+    ['dark-brown-garage-door-with-windows.jpg', 'Dark brown garage door with a row of windows'],
+    ['carriage-style-garage-doors.jpg', 'Carriage-style garage doors on a two-story home'],
+    ['modern-glass-panel-garage-door.jpg', 'Modern full-view glass panel garage door'],
+    ['full-view-glass-garage-door.jpg', 'Full-view glass garage door seen from the driveway'],
+    ['white-raised-panel-garage-door.jpg', 'White raised-panel two-car garage door'],
+    ['white-garage-door-sunburst-windows.jpg', 'White garage door with sunburst windows'],
+    ['black-glass-garage-door-evening.jpg', 'Black glass garage door in the evening'],
+    ['new-white-two-car-garage-door.jpg', 'New white two-car garage door'],
+    ['white-single-car-garage-door.jpg', 'White single-car garage door'],
+    ['beige-long-panel-garage-door.jpg', 'Beige long-panel garage door'],
+    ['white-long-panel-garage-door.jpg', 'White long-panel garage door'],
+    ['garage-door-with-windows-interior.jpg', 'Inside view of a garage door with windows and a new opener rail'],
+  ]},
+  { title: 'Before and after', items: [
+    ['crushed-garage-door-before-replacement.jpg', 'Before: garage door crushed inward'],
+    ['new-white-garage-door-after-replacement.jpg', 'After: new white garage door installed'],
+    ['spring-replacement-before-and-after.jpg', 'Torsion spring before and after replacement'],
+    ['crooked-garage-door-off-track.jpg', 'Garage door hanging crooked off its track'],
+    ['garage-door-off-track.jpg', 'Garage door that has come off its track'],
+    ['collapsed-garage-door-repair.jpg', 'Collapsed garage door before repair'],
+    ['dented-garage-door-panels.jpg', 'Garage door panels dented by a vehicle'],
+  ]},
+  { title: 'Springs, openers and hardware', items: [
+    ['technician-installing-torsion-spring.jpg', 'Technician installing a torsion spring'],
+    ['technician-winding-torsion-spring.jpg', 'Technician winding a torsion spring'],
+    ['technician-adjusting-spring-shaft.jpg', 'Technician adjusting a spring shaft'],
+    ['new-torsion-spring-installed.jpg', 'New torsion spring installed above a door'],
+    ['broken-torsion-spring-gap.jpg', 'Broken torsion spring with a visible gap'],
+    ['snapped-torsion-spring.jpg', 'Snapped torsion spring'],
+    ['broken-garage-door-springs-removed.jpg', 'Broken garage door springs after removal'],
+    ['torsion-spring-center-bearing.jpg', 'Torsion spring and center bearing'],
+    ['liftmaster-garage-door-opener-installed.jpg', 'LiftMaster garage door opener installed'],
+    ['technician-installing-garage-door-opener.jpg', 'Technician installing a garage door opener'],
+    ['opener-rail-installed.jpg', 'Opener rail fitted to a garage ceiling'],
+    ['garage-door-track-and-roller.jpg', 'Garage door track and roller'],
+    ['worn-roller-and-hinge.jpg', 'Worn roller and hinge'],
+    ['technician-repairing-door-track.jpg', 'Technician repairing a door track'],
+  ]},
+] as const;
+---
+<Base
+  title="Garage Door Installation & Repair Photos | Palmdale"
+  description="Photos of garage door installations, spring replacements and repairs completed by Tahar Garage Door Services in Palmdale, Lancaster and the Antelope Valley."
+  image="dark-brown-garage-door-with-windows.jpg"
+>
+  <PageHero title="Our work" lede="Real jobs, photographed by us at customers’ homes across the Antelope Valley." crumbs={[{ name: 'Gallery', path: '/gallery/' }]} />
+  {groups.map((g, gi) => (
+    <section class={`section section--tight ${gi % 2 ? 'section--white' : ''}`}>
+      <div class="wrap">
+        <div class="head"><h2>{g.title}</h2></div>
+        <div class="gallery">
+          {g.items.map(([name, alt]) => (
+            <figure>
+              <Photo name={name} alt={alt} widths={[320, 520, 760]} sizes="(min-width: 900px) 280px, 50vw" />
+              <figcaption>{alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <Cta title="Like what you see?" text="Tell us about your door and we’ll give you a free estimate." />
+</Base>

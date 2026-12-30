@@ -1,0 +1,14 @@
+---
+import { faqSchema } from '../lib/schema';
+interface Props { faqs: { q: string; a: string }[]; schema?: boolean }
+const { faqs, schema = true } = Astro.props;
+---
+<div class="faq">
+  {faqs.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>
+{schema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema(faqs))} />}

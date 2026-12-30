@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { business, tel, sms } from '../data/business';
+---
+<div class="card">
+  <h2 style="font-size:1.25rem">Contact details</h2>
+  <address class="nap">
+    <a href={tel}><Icon name="phone" size={18} /><span><b>{business.phoneDisplay}</b><br />Call or text</span></a>
+    <a href={sms}><Icon name="chat" size={18} /><span>Text us a photo of the problem</span></a>
+    <a href={business.google.mapsUrl} rel="noopener"><Icon name="pin" size={18} /><span>{business.address.street}<br />{business.address.city}, {business.address.region} {business.address.postalCode}</span></a>
+  </address>
+  <h3 style="margin-top:1.5rem">Hours</h3>
+  <table class="hours"><tbody>{business.hours.map((h) => <tr><td>{h.days}</td><td>{h.label}</td></tr>)}</tbody></table>
+</div>

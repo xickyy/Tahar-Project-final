@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Stars from '../components/Stars.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Discounts from '../components/Discounts.astro';
+import AreaChips from '../components/AreaChips.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { business, tel, sms, yearsInBusiness } from '../data/business';
+import { featured } from '../lib/reviews';
+import { generalFaqs } from '../data/faqs';
+
+const why = [
+  { icon: 'tag', title: 'No service call fee', text: 'We come out, find the problem and give you a price. If you decide not to go ahead, you owe nothing.' },
+  { icon: 'bolt', title: 'Same-day service', text: 'Most calls are handled the day you ring, often within a couple of hours, subject to availability.' },
+  { icon: 'check', title: 'Honest advice, no upsell', text: 'If a repair will do, we repair. Customers regularly tell us we talked them out of spending more.' },
+  { icon: 'home', title: `Family-owned since ${business.founded}`, text: `You deal with ${business.owner}, the owner, from the first call to the finished job.` },
+  { icon: 'shield', title: 'Licensed & insured', text: 'Quality parts, and warranties on parts and labor.' },
+  { icon: 'clock', title: 'Open when you need us', text: 'Open 24 hours Sunday to Thursday and until 2 PM on Friday.' },
+] as const;
+---
+<Base
+  title="Tahar Garage Door Services | Garage Door Repair Palmdale, CA"
+  description="5-star garage door repair in Palmdale, Lancaster and the Antelope Valley. Springs, openers, off-track doors, new doors. No service call fee. (661) 202-8255."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Palmdale · Lancaster · Antelope Valley</p>
+        <h1>Garage door repair in Palmdale &amp; Lancaster, <em>fixed the same day.</em></h1>
+        <p class="lede">Broken spring, dead opener or a door off its tracks? Tahar Garage Door Services is a family-owned local company that shows up fast, tells you the truth and charges no service call fee.</p>
+        <div class="btns" style="margin-top:1.6rem">
+          <a class="btn btn--red" href={tel}><Icon name="phone" size={18} /> Call {business.phoneDisplay}</a>
+          <a class="btn btn--ghost touch-only" href={sms}><Icon name="chat" size={18} /> Text us a photo</a>
+          <a class="btn btn--ghost" href="/contact-us/"><Icon name="arrow" size={18} /> Get a Quote</a>
+        </div>
+        <ul class="trust">
+          <li><Icon name="check" size={18} /> No service call fee</li>
+          <li><Icon name="check" size={18} /> Free estimates</li>
+          <li><Icon name="check" size={18} /> Licensed &amp; insured</li>
+          <li><Icon name="check" size={18} /> Open 24 hrs Sun–Thu</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <Photo name="technician-inspecting-garage-door-palmdale.jpg" alt="Tahar Garage Door Services technician inspecting a white garage door" widths={[420, 640, 900]} sizes="(min-width: 900px) 470px, 100vw" eager />
+        <a class="hero-badge" href={business.google.reviewsUrl} rel="noopener">
+          <b>{business.google.rating}</b>
+          <span><Stars size={16} /><small>{business.google.reviewCount} Google reviews</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we do</p>
+        <h2>Garage door services for homes and businesses</h2>
+        <p class="lede">From a quick sensor alignment to a full door replacement. Not sure what’s wrong? Text us a photo and we’ll tell you.</p>
+      </div>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Why Tahar</p>
+        <h2>The local garage door company your neighbors recommend</h2>
+        <p class="lede">{yearsInBusiness} years serving the Antelope Valley, with a {business.google.rating}-star rating across {business.google.reviewCount} Google reviews.</p>
+      </div>
+      <div class="grid g3">
+        {why.map((w) => (
+          <div class="feat">
+            <span class="feat-ico"><Icon name={w.icon} size={24} /></span>
+            <div><h3>{w.title}</h3><p>{w.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Reviews</p>
+        <h2>What customers say</h2>
+        <div class="rating-row">
+          <span class="rating-big">{business.google.rating}</span>
+          <span><Stars size={22} /><br /><a href={business.google.reviewsUrl} rel="noopener">{business.google.reviewCount} reviews on Google</a></span>
+        </div>
+      </div>
+      <div class="masonry">
+        {featured.map((r) => <ReviewCard review={r} />)}
+      </div>
+      <p style="margin-top:1rem"><a class="more" href="/reviews/">Read more reviews <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--even">
+      <div class="rounded">
+        <Photo name="technician-installing-torsion-spring.jpg" alt="Technician installing a new torsion spring above a garage door" widths={[420, 640, 900]} sizes="(min-width: 900px) 540px, 100vw" aspect="4/3" />
+      </div>
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Call or text. Get a straight answer. Get it fixed.</h2>
+        <ul class="checks" style="margin:1.25rem 0 1.5rem">
+          <li><Icon name="check" /> <span><b>Tell us what’s happening.</b> Call, or text a photo or short video to {business.phoneDisplay}.</span></li>
+          <li><Icon name="check" /> <span><b>We come to you.</b> Usually the same day, with no charge for the visit.</span></li>
+          <li><Icon name="check" /> <span><b>You get a clear price first.</b> We explain the options in plain language before touching anything.</span></li>
+          <li><Icon name="check" /> <span><b>We fix it and test it.</b> Balance, safety reversal and sensors are checked before we leave.</span></li>
+        </ul>
+        <a class="btn btn--line" href="/free-estimate/">Request a free estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Savings</p>
+        <h2>Discounts for seniors and first responders</h2>
+      </div>
+      <Discounts />
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Service area</p>
+        <h2>Serving the entire Antelope Valley</h2>
+        <p class="lede">Based in Palmdale and on the road every day across Lancaster, Quartz Hill, Littlerock, Acton, Rosamond, Mojave and the communities in between.</p>
+      </div>
+      <AreaChips />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <Faq faqs={generalFaqs.slice(0, 6)} />
+      <p style="margin-top:1.25rem"><a class="more" href="/faqs/">All questions <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

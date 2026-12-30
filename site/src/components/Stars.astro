@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const { size = 18 } = Astro.props;
+---
+<span class="stars" role="img" aria-label="5 out of 5 stars">{[1, 2, 3, 4, 5].map(() => <Icon name="star" size={size} />)}</span>

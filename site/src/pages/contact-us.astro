@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import AreaChips from '../components/AreaChips.astro';
+import { business, fullAddress } from '../data/business';
+---
+<Base
+  title="Contact Us | Garage Door Repair in Palmdale, CA"
+  description={`Call or text Tahar Garage Door Services on (661) 202-8255. ${fullAddress}. Open 24 hours Sunday to Thursday, Friday until 2 PM.`}
+>
+  <PageHero title="Contact us" lede="The fastest way to reach us is to call or text. Send a photo and we can often diagnose the problem before we arrive." crumbs={[{ name: 'Contact', path: '/contact-us/' }]} />
+  <section class="section">
+    <div class="wrap split split--even" style="align-items:start">
+      <div>
+        <h2>Send us a request</h2>
+        <p class="lede" style="margin-bottom:1.25rem">Leave your number and we’ll call you back. Add a photo if you can; it helps us diagnose the problem.</p>
+        <EstimateForm />
+      </div>
+      <div style="display:grid;gap:1.25rem">
+        <ContactDetails />
+        <iframe class="map" title={`Map showing ${business.name} in Palmdale`} src={business.google.embedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="section section--dark section--tight">
+    <div class="wrap">
+      <div class="head"><h2>Areas we serve</h2></div>
+      <AreaChips />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Stars from './Stars.astro';
+interface Props { review: { name: string; text: string; date: string; reply?: string | null }; showReply?: boolean }
+const { review, showReply = false } = Astro.props;
+const when = new Date(review.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<article class="card review">
+  <Stars />
+  <blockquote><p>{review.text}</p></blockquote>
+  {showReply && review.reply && <p class="reply"><b>Response from the owner:</b> {review.reply}</p>}
+  <footer><b>{review.name}</b> · Google review, {when}</footer>
+</article>

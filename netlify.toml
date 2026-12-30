@@ -67,3 +67,8 @@
   from = "/page-sitemap.xml"
   to = "/sitemap-index.xml"
   status = 301
+
+[[headers]]
+  for = "/share/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

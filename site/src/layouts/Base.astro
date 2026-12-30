@@ -2,7 +2,6 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/archivo';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { business } from '../data/business';
@@ -12,8 +11,11 @@ import { photo } from '../lib/photos';
 interface Props { title: string; description: string; image?: string; noindex?: boolean }
 const { title, description, image = 'technician-inspecting-garage-door-palmdale.jpg', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = await getImage({ src: photo(image), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
-const ogUrl = new URL(og.src, Astro.site).href;
+photo(image); // fails the build if the photo name is wrong
+// Branded 1200x630 preview images are made by scripts/share-images.mjs
+const ogUrl = new URL(`/share/${image.replace(/\.\w+$/, '.jpg')}`, Astro.site).href;
+const ogAlt = `${business.name}: garage door repair in Palmdale, Lancaster and the Antelope Valley. Call ${business.phoneDisplay}.`;
+const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${business.url}/#website`, name: business.name, alternateName: [business.shortName, 'Tahar Garage Door'], url: `${business.url}/` };
 const suffixes = [` | ${business.name}`, ` | ${business.shortName}`, ' | Tahar'];
 const fullTitle = title.includes('Tahar') ? title : title + (suffixes.find((x) => (title + x).length <= 62) ?? '');
 ---
@@ -27,19 +29,32 @@ const fullTitle = title.includes('Tahar') ? title : title + (suffixes.find((x) =
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#12161c" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="geo.region" content="US-CA" />
     <meta name="geo.placename" content="Palmdale" />
     <meta name="format-detection" content="telephone=yes" />
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema(ogUrl))} />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />}
     <slot name="head" />
   </head>
   <body>

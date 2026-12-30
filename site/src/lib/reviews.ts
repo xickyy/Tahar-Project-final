@@ -6,7 +6,7 @@ export interface Review { name: string; text: string; date: string; reply?: stri
 const exclude = new Set(['Brian Eggleston']);
 export const reviews: Review[] = (all as Review[]).filter((r) => !exclude.has(r.name));
 
-const featuredNames = ['Jennifer Linares', 'MERIN', 'Jeffrey Willis', 'Mansor Jaber', 'Lisa P. Kyle', 'Marina Calzada-Hernandez'];
+const featuredNames = ['Stephanie Scheffler', 'Steve Chau', 'Jennifer Linares', 'MERIN', 'Jeffrey Willis', 'Mansor Jaber', 'Lisa P. Kyle', 'Marina Calzada-Hernandez'];
 export const featured: Review[] = featuredNames.map((n) => reviews.find((r) => r.name === n)!).filter(Boolean);
 
 export const reviewsMentioning = (words: string[], limit = 3): Review[] =>
